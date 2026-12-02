@@ -1,0 +1,32 @@
+Question: I have chicken thighs, rice, and spinach, and 30 minutes.
+Correct: Garlic Chicken Rice Bowl
+
+Question: I have avocado, cucumber, and 15 minutes.
+Correct: Avocado and Cucumber Salad
+
+Question: I have tofu and noodles.
+Correct: NONE
+
+Question: I have potatoes, but only 30 minutes to cook.
+Correct: NONE
+
+Question: I want something with pasta and tomatoes.
+Correct: Creamy Tomato Pasta OR Chicken Pesto Pasta
+
+Question: I have chicken thighs, honey, and soy sauce, and 30 minutes.
+Correct: Honey Garlic Chicken
+
+Question: I want to make a salad with lettuce and green apple.
+Correct: Lettuce and green apple salad
+
+Question: I have beef strips, broccoli, rice, and 30 minutes.
+Correct: Beef and Broccoli Stir-Fry
+
+Question: I have mushrooms, rice, and 35 minutes.
+Correct: Creamy Mushroom Rice
+
+Question: I have salmon and quinoa.
+Correct: NONE
+
+Question: I want something quick with chicken.
+Correct: Garlic Chicken Rice Bowl OR Honey Garlic Chicken OR Greek-Style Chicken Wrap OR Chicken Pesto Pasta
