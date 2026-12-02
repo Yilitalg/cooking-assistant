@@ -38,7 +38,7 @@ def ask(question, top):
 
 Using ONLY the recipes above, answer this question: {question}
 
-Assume the person has common pantry staples: salt, black pepper, olive oil, garlic, and basic spices like paprika. Do not count these as missing ingredients. A recipe fits if the person has its main ingredients (the protein, main vegetables, grains, or pasta) and it fits their time limit. If a recipe needs another main ingredient they did not mention, it does not fit.
+Assume the person has common pantry staples: salt, black pepper, olive oil, garlic, and basic spices like paprika. Do not count these as missing ingredients. A recipe fits if the person has its key ingredients (the ones named in the recipe title or that make up most of the dish) and it fits their time limit. It is fine if they are missing a minor ingredient such as an herb, a garnish, a squeeze of lemon, or a small vegetable. If the recipe needs a different main protein, grain, or pasta than the person has, it does not fit.
 Reply in this exact format:
 Line 1: RECIPE: <the exact recipe title, or NONE if no recipe fits>
 Then a short explanation."""
