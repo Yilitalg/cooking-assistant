@@ -30,3 +30,27 @@ Correct: NONE
 
 Question: I want something quick with chicken.
 Correct: Garlic Chicken Rice Bowl OR Honey Garlic Chicken OR Greek-Style Chicken Wrap OR Chicken Pesto Pasta
+
+Question: I have a chicken thigh and some rice.
+Correct: Garlic Chicken Rice Bowl OR Honey Garlic Chicken
+
+Question: I want something creamy and comforting.
+Correct: Creamy Tomato Pasta OR Creamy Mushroom Rice
+
+Question: I have prawns and pasta.
+Correct: NONE
+
+Question: I have mushrooms and rice, but only 20 minutes.
+Correct: NONE
+
+Question: I want a chicken dinner with no garlic.
+Correct: Chicken and Roasted Vegetable Bowl OR Chicken Pesto Pasta
+
+Question: I have potatoes, parmesan, and paprika, and 45 minutes.
+Correct: Crispy Parmesan Potatoes
+
+Question: I have chiken and rice.
+Correct: Garlic Chicken Rice Bowl OR Honey Garlic Chicken
+
+Question: I want something light and fresh, with no cooking.
+Correct: Avocado and Cucumber Salad OR Lettuce and green apple salad
