@@ -44,7 +44,7 @@ Question: I have mushrooms and rice, but only 20 minutes.
 Correct: NONE
 
 Question: I want a chicken dinner with no garlic.
-Correct: Chicken and Roasted Vegetable Bowl OR Chicken Pesto Pasta
+Correct: Chicken Pesto Pasta
 
 Question: I have potatoes, parmesan, and paprika, and 45 minutes.
 Correct: Crispy Parmesan Potatoes

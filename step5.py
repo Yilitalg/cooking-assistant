@@ -38,6 +38,7 @@ def ask(question, top):
 
 Using ONLY the recipes above, answer this question: {question}
 
+Assume the person has common pantry staples: salt, black pepper, olive oil, garlic, and basic spices like paprika. Do not count these as missing ingredients. A recipe fits if the person has its main ingredients (the protein, main vegetables, grains, or pasta) and it fits their time limit. If a recipe needs another main ingredient they did not mention, it does not fit.
 Reply in this exact format:
 Line 1: RECIPE: <the exact recipe title, or NONE if no recipe fits>
 Then a short explanation."""
@@ -51,14 +52,14 @@ Then a short explanation."""
             for line in block.text.split("\n"):
                 line = line.replace("*", "").strip()
                 if line.upper().startswith("RECIPE:"):
-                    return line[7:].strip().lower()
-    return "no answer"
+                    return line[7:].strip().lower(), block.text
+    return "no answer", ""
 
 passed = 0
 for question, correct in tests:
     top = retrieve(question)
     top_titles = [r.split("\n")[0].strip().lower() for r in top]
-    got = ask(question, top)
+    got, full = ask(question, top)
     ok = got in correct
     retrieval_ok = correct == ["none"] or any(c in top_titles for c in correct)
     passed += ok
@@ -66,6 +67,7 @@ for question, correct in tests:
     if not ok:
         print("   expected:", " OR ".join(correct))
         print("   got:     ", got)
+        print("   explanation:", full)
         print("   retrieval found the right recipe:", retrieval_ok)
 
 print(f"\nScore: {passed}/{len(tests)}")
