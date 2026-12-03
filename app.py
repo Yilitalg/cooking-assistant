@@ -1,11 +1,24 @@
 import anthropic
 import streamlit as st
+import json, os
 
 client = anthropic.Anthropic()
 
 # Load recipes (one chunk per recipe)
 with open("recipes.txt") as f:
     recipes = [r.strip() for r in f.read().split("\n\n") if r.strip()]
+
+PANTRY_FILE = "pantry.json"
+
+def load_pantry():
+    if os.path.exists(PANTRY_FILE):
+        with open(PANTRY_FILE) as f:
+            return json.load(f)
+    return []
+
+def save_pantry(items):
+    with open(PANTRY_FILE, "w") as f:
+        json.dump(items, f)
 
 SKIP = {"i", "have", "and", "a", "the", "what", "can", "make",
         "minutes", "with", "to", "of", "in", "on", "or", "for"}
@@ -40,14 +53,32 @@ Answer in a friendly, short way. If no recipe fits, say so plainly."""
 
 st.title("What can I cook?")
 
-ingredients = st.text_input("What ingredients do you have?")
+pantry = load_pantry()
+
+with st.sidebar:
+    st.header("My pantry")
+    new_item = st.text_input("Add an item")
+    if st.button("Add") and new_item.strip():
+        item = new_item.strip().lower()
+        if item not in pantry:
+            pantry.append(item)
+            save_pantry(pantry)
+            st.rerun()
+    for item in pantry:
+        c1, c2 = st.columns([4, 1])
+        c1.write(item)
+        if c2.button("✕", key=f"del-{item}"):
+            pantry.remove(item)
+            save_pantry(pantry)
+            st.rerun()
+
 minutes = st.number_input("How many minutes do you have?", min_value=5, max_value=180, value=30, step=5)
 
 if st.button("Find a recipe"):
-    if not ingredients.strip():
-        st.warning("Type at least one ingredient first.")
+    if not pantry:
+        st.warning("Add some items to your pantry in the sidebar first.")
     else:
-        question = f"I have {ingredients}, and {minutes} minutes."
+        question = f"I have {', '.join(pantry)}, and {minutes} minutes."
         with st.spinner("Looking through your recipes..."):
             top = retrieve(question)
             st.write(ask(question, top))
